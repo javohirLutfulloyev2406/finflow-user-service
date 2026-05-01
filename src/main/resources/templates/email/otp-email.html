@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 480px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .header { background: #1a1a2e; padding: 28px; text-align: center; }
+        .header h1 { color: #ffffff; margin: 0; font-size: 22px; letter-spacing: 1px; }
+        .body { padding: 32px 28px; text-align: center; }
+        .body p { color: #555; font-size: 15px; line-height: 1.6; }
+        .otp-box { display: inline-block; background: #f0f4ff; border: 2px dashed #4f46e5; border-radius: 10px; padding: 16px 40px; margin: 24px 0; }
+        .otp-code { font-size: 36px; font-weight: bold; letter-spacing: 10px; color: #1a1a2e; }
+        .expiry { color: #999; font-size: 13px; margin-top: 8px; }
+        .footer { background: #f9f9f9; padding: 16px; text-align: center; }
+        .footer p { color: #aaa; font-size: 12px; margin: 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>FinFlow</h1>
+    </div>
+    <div class="body">
+        <p>Email manzilingizni tasdiqlash uchun quyidagi kodni kiriting:</p>
+        <div class="otp-box">
+            <div class="otp-code" th:text="${otp}">123456</div>
+        </div>
+        <p class="expiry">
+            Kod <strong th:text="${expiryMinutes}">5</strong> daqiqa ichida amal qiladi.
+        </p>
+        <p>Agar siz ro'yxatdan o'tmagan bo'lsangiz, ushbu xabarni e'tiborsiz qoldiring.</p>
+    </div>
+    <div class="footer">
+        <p>© 2025 FinFlow. Barcha huquqlar himoyalangan.</p>
+    </div>
+</div>
+</body>
+</html>
