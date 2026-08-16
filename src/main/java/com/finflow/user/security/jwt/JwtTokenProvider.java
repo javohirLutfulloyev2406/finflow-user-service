@@ -37,14 +37,17 @@ public class JwtTokenProvider {
     // ==========================
     // TOKEN GENERATION
     // ==========================
-    public String generateAccessToken(UserDetails userDetails) {
+    public String generateAccessToken(UserEntity user) {
         Map<String, Object> claims = new HashMap<>();
-        List<String> authorities = userDetails.getAuthorities()
+        List<String> authorities = user.getAuthorities()
                 .stream()
                 .map(GrantedAuthority::getAuthority)
                 .toList();
         claims.put("authorities", authorities);
-        return buildToken(claims, userDetails.getUsername(), accessTokenExpiry);
+        // boshqa servislar (account-service, transaction-service) JWT'ni o'zi validate qilib
+        // userId'ni shu claim'dan oladi — DB'ga qayta murojaat qilmasdan
+        claims.put("userId", user.getId());
+        return buildToken(claims, user.getUsername(), accessTokenExpiry);
     }
 
     public String generateRefreshToken(UserDetails userDetails) {
@@ -105,6 +108,10 @@ public class JwtTokenProvider {
     // ==========================
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
+    }
+
+    public Long extractUserId(String token) {
+        return extractClaim(token, claims -> claims.get("userId", Long.class));
     }
 
     public Date extractExpiration(String token) {
