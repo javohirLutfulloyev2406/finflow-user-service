@@ -25,9 +25,11 @@ spring:
           order_inserts: true
           order_updates: true
         default_schema: user_sch
+        hbm2ddl:
+          create_namespaces: true
 
   flyway:
-    enabled: true
+    enabled: false
     schemas: user_sch
     locations: classpath:db/migration
     baseline-on-migrate: false
@@ -45,62 +47,3 @@ spring:
           max-idle: 4
           max-active: 8
 
-  mail:
-    host: smtp.gmail.com
-    port: 587
-    username: javokhirlutfullayev@gmail.com
-    password: ${MAIL_PASSWORD:}
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
-
-jwt:
-  secret: ${JWT_SECRET:dGhpcyBpcyBhIHNlY3JldCBrZXkgZm9yIGZpbmZsb3cgcHJvamVjdA==}
-  access-token-expiry: 3600000
-  refresh-token-expiry: 604800000
-
-app:
-  base-url: http://localhost:8081
-  otp:
-    expiration: 300
-    length: 6
-    expiry-minutes: 5
-  password-reset:
-    expiry-minutes: 15
-
-security:
-  max-failed-attempts: 5
-  lock-duration-minutes: 30
-  password-expiry-days: 90
-  bcrypt-strength: 10
-
-server:
-  port: 8081
-  error:
-    include-message: always
-    include-binding-errors: always
-    include-stacktrace: on_param
-
-logging:
-  level:
-    root: INFO
-    uz.finflow: DEBUG
-    org.hibernate.SQL: ERROR
-    org.hibernate.orm.jdbc.bind: ERROR
-    org.springframework.security: DEBUG
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health, info, metrics
-      base-path: /actuator
-  endpoint:
-    health:
-      show-details: always
-  info:
-    env:
-      enabled: true

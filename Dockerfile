@@ -20,7 +20,7 @@ RUN ./gradlew dependencies --no-daemon || true
 COPY src src
 
 # Build jar
-RUN ./gradlew clean build -x test --no-daemon
+RUN --mount=type=cache,target=/root/.gradle ./gradlew clean build -x test --no-daemon
 
 # ================================
 # Stage 2: Run
